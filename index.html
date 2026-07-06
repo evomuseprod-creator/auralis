@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Auralis Design &amp; Build — HDB renovation, priced up front | Singapore</title>
+<meta name="description" content="Auralis Design & Build is a direct HDB renovation contractor in Singapore. Transparent package pricing, a free 3D render before you commit, and no middle-man markup. BTO reno from S$7,388." />
+<meta property="og:title" content="Auralis Design & Build — HDB renovation, priced up front" />
+<meta property="og:description" content="Direct HDB renovation contractor in Singapore. Transparent prices, free 3D render, no middle-man markup." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #fbf6ee;
+    --surface: #fffdf8;
+    --surface-warm: #f1e3cf;
+    --fg: #201914;
+    --fg-2: #4c4037;
+    --muted: #7a6d63;
+    --accent: #9b5b32;          /* timber sienna — the one accent */
+    --accent-on: #fffdf8;
+    --accent-hover: #854b28;
+    --forest: #2f3a34;          /* grounded green — trust band + final CTA only */
+    --forest-on: #f1e3cf;
+    --border: #ded2c3;
+    --border-soft: #eee4d7;
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    --text-xs: 12px; --text-sm: 14px; --text-base: 17px; --text-lg: 20px;
+    --text-xl: 28px; --text-2xl: 42px; --text-3xl: 64px; --text-4xl: 88px;
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+    --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-12: 48px;
+    --space-16: 64px; --space-20: 80px;
+    --section-y: 112px;
+    --radius-sm: 10px; --radius-md: 16px; --radius-lg: 24px;
+    --ring: 0 0 0 1px var(--border);
+    --raised: 0 18px 44px rgba(32, 25, 20, 0.10);
+    --ease: cubic-bezier(0.2, 0, 0, 1);
+    --container: 1180px;
+    --gutter: 36px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    /* warm paper texture without any photo */
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(155,91,50,0.035), transparent 42%),
+      radial-gradient(circle at 84% 78%, rgba(47,58,52,0.03), transparent 46%);
+    background-attachment: fixed;
+  }
+  .wrap { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+  h1, h2, h3, .display { font-family: var(--font-display); font-weight: 600; line-height: 1.04; letter-spacing: -0.02em; }
+  .kicker {
+    font-family: var(--font-body); font-weight: 600; font-size: var(--text-xs);
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+  }
+  .lede { font-size: var(--text-lg); color: var(--fg-2); max-width: 40ch; }
+  p { max-width: 62ch; }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: var(--space-2);
+    font-family: var(--font-body); font-weight: 600; font-size: var(--text-base);
+    padding: 14px 22px; border-radius: var(--radius-sm); border: 1px solid transparent;
+    cursor: pointer; text-decoration: none; transition: transform .15s var(--ease), background .2s var(--ease), box-shadow .2s var(--ease);
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-on); }
+  .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: var(--raised); }
+  .btn-ghost { background: transparent; color: var(--fg); border-color: var(--border); }
+  .btn-ghost:hover { border-color: var(--fg); transform: translateY(-2px); }
+  .btn-lg { padding: 17px 28px; font-size: var(--text-lg); }
+  .wa-glyph { width: 17px; height: 17px; display: inline-block; }
+
+  /* ---------- header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in oklab, var(--bg), transparent 8%);
+    backdrop-filter: saturate(1.1) blur(8px);
+    border-bottom: 1px solid transparent; transition: border-color .3s var(--ease), background .3s var(--ease);
+  }
+  header.scrolled { border-bottom-color: var(--border); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 74px; }
+  .brand { font-family: var(--font-display); font-weight: 600; font-size: var(--text-xl); letter-spacing: -0.02em; color: var(--fg); text-decoration: none; }
+  .brand .tld { color: var(--accent); }
+  .nav-links { display: flex; gap: var(--space-8); }
+  .nav-links a { color: var(--fg-2); text-decoration: none; font-size: var(--text-sm); font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta { display: flex; align-items: center; gap: var(--space-4); }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 88px 0 var(--section-y); }
+  .hero-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: var(--space-16); align-items: start; }
+  .hero h1 { font-size: var(--text-4xl); max-width: 13ch; margin: var(--space-5) 0 var(--space-6); }
+  .hero .sub { font-size: var(--text-xl); font-family: var(--font-display); font-weight: 400; color: var(--fg-2); max-width: 22ch; letter-spacing: -0.01em; }
+  .hero-actions { display: flex; gap: var(--space-4); margin-top: var(--space-8); flex-wrap: wrap; }
+  .hero-micro { margin-top: var(--space-6); font-size: var(--text-sm); color: var(--muted); }
+  .hero-micro b { color: var(--fg-2); font-weight: 600; }
+  /* the asymmetric price feature card (reality anchor, fills the hero without a photo) */
+  .price-tab {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: var(--space-8); box-shadow: var(--raised); position: relative; margin-top: var(--space-2);
+  }
+  .price-tab .pt-kick { font-size: var(--text-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .price-tab .pt-num { font-family: var(--font-display); font-weight: 600; font-size: 58px; line-height: 1; margin: var(--space-3) 0 var(--space-1); letter-spacing: -0.03em; }
+  .price-tab .pt-num small { font-size: var(--text-lg); color: var(--muted); font-weight: 500; }
+  .price-tab .pt-label { font-size: var(--text-sm); color: var(--fg-2); }
+  .price-tab .pt-rule { height: 1px; background: var(--border); margin: var(--space-6) 0; }
+  .price-tab .pt-list { display: grid; gap: var(--space-3); font-size: var(--text-sm); }
+  .price-tab .pt-row { display: flex; justify-content: space-between; }
+  .price-tab .pt-row span:last-child { font-family: var(--font-display); font-weight: 600; }
+
+  /* ---------- trust band ---------- */
+  .trust { background: var(--forest); color: var(--forest-on); }
+  .trust .wrap { display: flex; flex-wrap: wrap; gap: var(--space-8); justify-content: space-between; padding-top: var(--space-6); padding-bottom: var(--space-6); }
+  .trust .ti { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-sm); font-weight: 500; }
+  .trust .ti .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+
+  /* ---------- section base ---------- */
+  section.blk { padding: var(--section-y) 0; }
+  .sec-head { max-width: 30ch; margin-bottom: var(--space-12); }
+  .sec-head h2 { font-size: var(--text-3xl); margin-top: var(--space-3); }
+
+  /* ---------- packages (the centrepiece) ---------- */
+  .packages { background: var(--surface-warm); }
+  .pk-intro { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-16); align-items: end; margin-bottom: var(--space-12); }
+  .pk-intro p { color: var(--fg-2); max-width: 46ch; }
+  .pk-group { margin-bottom: var(--space-12); }
+  .pk-group:last-of-type { margin-bottom: 0; }
+  .pk-group-title { font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: var(--space-5); padding-bottom: var(--space-3); border-bottom: 1px solid var(--border); }
+  .pk-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-5); }
+  .pk-cards.three { grid-template-columns: repeat(3, 1fr); max-width: 780px; }
+  .pk-cards.one { grid-template-columns: 1fr; max-width: 360px; }
+  .pk-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: var(--space-6); transition: transform .18s var(--ease), box-shadow .18s var(--ease), border-color .18s var(--ease);
+  }
+  .pk-card:hover { transform: translateY(-4px); box-shadow: var(--raised); border-color: var(--accent); }
+  .pk-card .rm { font-size: var(--text-sm); color: var(--muted); font-weight: 500; }
+  .pk-card .amt { font-family: var(--font-display); font-weight: 600; font-size: var(--text-2xl); letter-spacing: -0.02em; margin-top: var(--space-2); }
+  .pk-card .amt small { font-size: var(--text-base); color: var(--muted); font-weight: 500; letter-spacing: 0; }
+  .pk-foot { margin-top: var(--space-8); font-size: var(--text-sm); color: var(--muted); }
+
+  /* ---------- how it works (numbered editorial list) ---------- */
+  .steps { display: grid; gap: 0; }
+  .step { display: grid; grid-template-columns: 96px 1fr; gap: var(--space-8); padding: var(--space-8) 0; border-top: 1px solid var(--border); align-items: baseline; }
+  .step:last-child { border-bottom: 1px solid var(--border); }
+  .step .n { font-family: var(--font-display); font-weight: 500; font-size: var(--text-2xl); color: var(--accent); letter-spacing: -0.02em; }
+  .step h3 { font-size: var(--text-xl); margin-bottom: var(--space-2); }
+  .step p { color: var(--fg-2); }
+
+  /* ---------- projects (honest slots) ---------- */
+  .proj-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+  .proj {
+    border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--surface);
+    transition: transform .18s var(--ease), box-shadow .18s var(--ease);
+  }
+  .proj:hover { transform: translateY(-3px); box-shadow: var(--raised); }
+  .proj .frame {
+    aspect-ratio: 5 / 4; background:
+      linear-gradient(135deg, var(--surface-warm), #e9d9c2);
+    display: flex; align-items: center; justify-content: center; position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+  .proj .frame .mark { font-family: var(--font-display); font-size: var(--text-lg); color: var(--muted); font-style: italic; opacity: .8; }
+  .proj .frame .corner { position: absolute; top: 14px; left: 14px; width: 22px; height: 22px; border-left: 2px solid var(--accent); border-top: 2px solid var(--accent); opacity: .5; }
+  .proj .frame .corner.br { top: auto; left: auto; bottom: 14px; right: 14px; border-left: none; border-top: none; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); }
+  .proj .meta { padding: var(--space-5) var(--space-6); }
+  .proj .meta .est { font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); }
+  .proj .meta .typ { font-size: var(--text-sm); color: var(--muted); }
+  .proj-note { margin-top: var(--space-6); font-size: var(--text-sm); color: var(--muted); }
+
+  /* ---------- why direct (asymmetric split) ---------- */
+  .why { background: var(--surface); }
+  .why-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: var(--space-16); align-items: center; }
+  .why h2 { font-size: var(--text-3xl); }
+  .why p { color: var(--fg-2); font-size: var(--text-lg); }
+
+  /* ---------- area map ---------- */
+  .area-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: var(--space-16); align-items: center; }
+  .map-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-8); box-shadow: var(--ring); }
+  .map-card svg { width: 100%; height: auto; display: block; }
+  .map-pin-label { font-family: var(--font-body); font-weight: 600; font-size: 13px; fill: var(--fg); }
+  .map-sub { font-family: var(--font-body); font-size: 11px; fill: var(--muted); }
+
+  /* ---------- final CTA ---------- */
+  .final { background: var(--forest); color: var(--forest-on); text-align: center; }
+  .final h2 { font-size: var(--text-3xl); max-width: 20ch; margin: 0 auto var(--space-5); color: var(--surface); }
+  .final p { color: color-mix(in oklab, var(--forest-on), transparent 12%); margin: 0 auto var(--space-8); }
+  .final .btn-primary { background: var(--accent); }
+  .final .btn-primary:hover { background: var(--accent-hover); }
+
+  /* ---------- footer ---------- */
+  footer { background: var(--bg); border-top: 1px solid var(--border); padding: var(--space-16) 0 var(--space-12); }
+  .foot-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-8); align-items: flex-start; }
+  .foot-brand { font-family: var(--font-display); font-weight: 600; font-size: var(--text-xl); }
+  .foot-lines { font-size: var(--text-sm); color: var(--muted); text-align: right; line-height: 1.9; }
+  .foot-lines a { color: var(--fg-2); text-decoration: none; font-weight: 600; }
+  .foot-own { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--border-soft); font-size: var(--text-xs); color: var(--muted); }
+
+  /* ---------- reveal motion ---------- */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal.d1 { transition-delay: .06s; } .reveal.d2 { transition-delay: .12s; }
+  .reveal.d3 { transition-delay: .18s; } .reveal.d4 { transition-delay: .24s; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 900px) {
+    :root { --section-y: 72px; --gutter: 22px; }
+    .hero-grid, .pk-intro, .why-grid, .area-grid { grid-template-columns: 1fr; gap: var(--space-12); }
+    .hero h1 { font-size: 60px; }
+    .hero .sub { max-width: none; }
+    .price-tab { max-width: 420px; }
+    .pk-cards { grid-template-columns: repeat(2, 1fr); }
+    .proj-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+    .sec-head h2, .why h2, .final h2 { font-size: 42px; }
+  }
+  @media (max-width: 520px) {
+    .hero h1 { font-size: 46px; }
+    .pk-cards, .pk-cards.three { grid-template-columns: 1fr 1fr; }
+    .trust .wrap { gap: var(--space-4); }
+    .step { grid-template-columns: 56px 1fr; gap: var(--space-5); }
+    .foot-lines { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="brand">Auralis</a>
+    <nav class="nav-links">
+      <a href="#packages">Packages</a>
+      <a href="#how">How it works</a>
+      <a href="#work">Work</a>
+      <a href="#area">Where we work</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="https://wa.me/6580589009" class="btn btn-primary" target="_blank" rel="noopener">
+        <svg class="wa-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.34 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.94 1.34-.5.05-1.13.24-3.66-.77-3.08-1.24-5.06-4.38-5.22-4.58-.15-.2-1.25-1.66-1.25-3.17 0-1.5.79-2.24 1.07-2.55.28-.31.61-.38.81-.38.2 0 .41 0 .58.01.19.01.44-.07.69.53.24.6.83 2.06.9 2.21.07.15.12.33.02.53-.1.2-.15.33-.29.5-.15.18-.31.4-.44.53-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.22.57.35.07.13.07.73-.17 1.41z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker reveal">HDB design &amp; build · direct contractor</span>
+        <h1 class="reveal d1">Your new home, priced up front.</h1>
+        <p class="sub reveal d2">Direct contractor. Free 3D render before you commit.</p>
+        <div class="hero-actions reveal d3">
+          <a href="https://wa.me/6580589009" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+            <svg class="wa-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.34 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.94 1.34-.5.05-1.13.24-3.66-.77-3.08-1.24-5.06-4.38-5.22-4.58-.15-.2-1.25-1.66-1.25-3.17 0-1.5.79-2.24 1.07-2.55.28-.31.61-.38.81-.38.2 0 .41 0 .58.01.19.01.44-.07.69.53.24.6.83 2.06.9 2.21.07.15.12.33.02.53-.1.2-.15.33-.29.5-.15.18-.31.4-.44.53-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.22.57.35.07.13.07.73-.17 1.41z"/></svg>
+            Get a free quote on WhatsApp
+          </a>
+          <a href="#packages" class="btn btn-ghost btn-lg">See the packages</a>
+        </div>
+        <p class="hero-micro reveal d4"><b>HDB-licensed</b> · direct general contractor · free on-site assessment</p>
+      </div>
+      <aside class="price-tab reveal d2" aria-label="Starting price">
+        <div class="pt-kick">BTO, design + reno from</div>
+        <div class="pt-num">S$7,388<small> / 2-room</small></div>
+        <div class="pt-label">Design and build, one team, no middle-man markup.</div>
+        <div class="pt-rule"></div>
+        <div class="pt-list">
+          <div class="pt-row"><span>3-room BTO</span><span>S$7,888</span></div>
+          <div class="pt-row"><span>4-room BTO</span><span>S$8,288</span></div>
+          <div class="pt-row"><span>5-room BTO</span><span>S$8,588</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="trust">
+    <div class="wrap">
+      <div class="ti"><span class="dot"></span>Direct general contractor</div>
+      <div class="ti"><span class="dot"></span>HDB-licensed</div>
+      <div class="ti"><span class="dot"></span>Free 3D render before you decide</div>
+      <div class="ti"><span class="dot"></span>Free on-site assessment</div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="blk packages" id="packages">
+    <div class="wrap">
+      <div class="pk-intro">
+        <div class="sec-head reveal" style="margin-bottom:0;">
+          <span class="kicker">The packages</span>
+          <h2>The price is the price.</h2>
+        </div>
+        <p class="reveal d1">Most contractors quote you a "from" number and fill in the rest later. Here is what we actually charge. Every job is itemised before you sign, and your final scope is confirmed on the free site visit.</p>
+      </div>
+
+      <div class="pk-group reveal">
+        <div class="pk-group-title">BTO · design + reno packages</div>
+        <div class="pk-cards">
+          <div class="pk-card"><div class="rm">2-Room</div><div class="amt">S$7,388</div></div>
+          <div class="pk-card"><div class="rm">3-Room</div><div class="amt">S$7,888</div></div>
+          <div class="pk-card"><div class="rm">4-Room</div><div class="amt">S$8,288</div></div>
+          <div class="pk-card"><div class="rm">5-Room</div><div class="amt">S$8,588</div></div>
+        </div>
+      </div>
+
+      <div class="pk-group reveal">
+        <div class="pk-group-title">Resale · complete makeover (full hacking)</div>
+        <div class="pk-cards three">
+          <div class="pk-card"><div class="rm">3-Room</div><div class="amt">S$19,999</div></div>
+          <div class="pk-card"><div class="rm">4-Room</div><div class="amt">S$23,499</div></div>
+          <div class="pk-card"><div class="rm">5-Room</div><div class="amt">S$25,499</div></div>
+        </div>
+      </div>
+
+      <div class="pk-group reveal">
+        <div class="pk-group-title">Just the kitchen</div>
+        <div class="pk-cards one">
+          <div class="pk-card"><div class="rm">BTO kitchen, essential</div><div class="amt">S$3,499</div></div>
+        </div>
+      </div>
+
+      <p class="pk-foot reveal">Starting package prices. Your exact quote is itemised after the free site visit.</p>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="blk" id="how">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">How it works</span>
+        <h2>Four steps, no surprises.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="n">01</div><div><h3>Free on-site assessment</h3><p>We come down, measure up, and listen to how you want to live in the home.</p></div></div>
+        <div class="step reveal"><div class="n">02</div><div><h3>Free 3D render</h3><p>You see the actual design before you pay a cent. Change anything you want.</p></div></div>
+        <div class="step reveal"><div class="n">03</div><div><h3>We build it direct</h3><p>Our own team does the hacking, wiring, plumbing, carpentry and finishing. No sub-contractor passing the buck.</p></div></div>
+        <div class="step reveal"><div class="n">04</div><div><h3>Handover</h3><p>We walk the home with you, clear the snag list, and hand it back done.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="blk why" id="work" style="background:var(--surface-warm);">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Recent work</span>
+        <h2>Homes we're building now.</h2>
+      </div>
+      <div class="proj-grid">
+        <div class="proj reveal"><div class="frame"><span class="corner"></span><span class="corner br"></span><span class="mark">Fernvale</span></div><div class="meta"><div class="est">Fernvale</div><div class="typ">4-room BTO · photo to come</div></div></div>
+        <div class="proj reveal d1"><div class="frame"><span class="corner"></span><span class="corner br"></span><span class="mark">Ubi</span></div><div class="meta"><div class="est">Ubi</div><div class="typ">Resale makeover · photo to come</div></div></div>
+        <div class="proj reveal d1"><div class="frame"><span class="corner"></span><span class="corner br"></span><span class="mark">Tampines 967D</span></div><div class="meta"><div class="est">Tampines 967D</div><div class="typ">5-room BTO · photo to come</div></div></div>
+        <div class="proj reveal d2"><div class="frame"><span class="corner"></span><span class="corner br"></span><span class="mark">Tengah</span></div><div class="meta"><div class="est">Tengah</div><div class="typ">2-room flexi · photo to come</div></div></div>
+      </div>
+      <p class="proj-note reveal">These are live, recent projects. Photos are being added as each home is handed over.</p>
+    </div>
+  </section>
+
+  <!-- WHY DIRECT -->
+  <section class="blk why">
+    <div class="wrap why-grid">
+      <div class="reveal">
+        <span class="kicker">Direct vs ID firm</span>
+        <h2 style="margin-top:var(--space-3);">Why going direct saves you money.</h2>
+      </div>
+      <div class="reveal d1">
+        <p>An interior-design firm sub-contracts the actual work and adds their margin on top. We are the contractor. You talk to the people holding the tools, the quote does not get marked up on the way to you, and if something needs fixing there is no one to point at but us.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREA MAP -->
+  <section class="blk" id="area" style="background:var(--surface-warm);">
+    <div class="wrap area-grid">
+      <div class="reveal">
+        <span class="kicker">Where we work</span>
+        <h2 style="font-size:var(--text-3xl); margin-top:var(--space-3);">Across the heartland.</h2>
+        <p style="color:var(--fg-2); margin-top:var(--space-5);">We renovate HDB flats across the north and east of Singapore. If you have the keys, we will come and take a look.</p>
+      </div>
+      <div class="map-card reveal d1">
+        <svg viewBox="0 0 520 360" role="img" aria-label="Service area map of Singapore heartland estates">
+          <!-- stylised island landmass -->
+          <path d="M40 210 C60 150 130 120 210 118 C300 116 360 100 430 128 C486 150 496 196 470 236 C440 282 360 300 270 300 C180 300 96 292 60 262 C44 248 34 232 40 210 Z"
+                fill="#f3e7d4" stroke="#ded2c3" stroke-width="1.5"/>
+          <!-- subtle central greenery -->
+          <ellipse cx="250" cy="205" rx="70" ry="34" fill="#2f3a34" opacity="0.06"/>
+          <!-- pins: roughly geographic relative placement -->
+          <!-- Punggol (far NE) -->
+          <g><circle cx="392" cy="150" r="6" fill="#9b5b32"/><circle cx="392" cy="150" r="12" fill="#9b5b32" opacity="0.16"/><text x="392" y="138" text-anchor="middle" class="map-pin-label">Punggol</text></g>
+          <!-- Sengkang / Fernvale (NE) -->
+          <g><circle cx="352" cy="168" r="6" fill="#9b5b32"/><circle cx="352" cy="168" r="12" fill="#9b5b32" opacity="0.16"/><text x="352" y="192" text-anchor="middle" class="map-pin-label">Fernvale</text><text x="352" y="206" text-anchor="middle" class="map-sub">Sengkang</text></g>
+          <!-- Tampines (E) -->
+          <g><circle cx="420" cy="205" r="6" fill="#9b5b32"/><circle cx="420" cy="205" r="12" fill="#9b5b32" opacity="0.16"/><text x="420" y="228" text-anchor="middle" class="map-pin-label">Tampines</text></g>
+          <!-- Ubi (SE-central) -->
+          <g><circle cx="338" cy="240" r="6" fill="#9b5b32"/><circle cx="338" cy="240" r="12" fill="#9b5b32" opacity="0.16"/><text x="338" y="262" text-anchor="middle" class="map-pin-label">Ubi</text></g>
+          <!-- Tengah (W) -->
+          <g><circle cx="150" cy="205" r="6" fill="#9b5b32"/><circle cx="150" cy="205" r="12" fill="#9b5b32" opacity="0.16"/><text x="150" y="193" text-anchor="middle" class="map-pin-label">Tengah</text></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="blk final">
+    <div class="wrap">
+      <h2 class="reveal">Send us your floor plan. Get a real number back.</h2>
+      <p class="reveal d1">Free quote, free 3D render, no obligation. Message us on WhatsApp and we will get back to you the same day where we can.</p>
+      <div class="reveal d2" style="display:flex; justify-content:center;">
+        <a href="https://wa.me/6580589009" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+          <svg class="wa-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.34 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.94 1.34-.5.05-1.13.24-3.66-.77-3.08-1.24-5.06-4.38-5.22-4.58-.15-.2-1.25-1.66-1.25-3.17 0-1.5.79-2.24 1.07-2.55.28-.31.61-.38.81-.38.2 0 .41 0 .58.01.19.01.44-.07.69.53.24.6.83 2.06.9 2.21.07.15.12.33.02.53-.1.2-.15.33-.29.5-.15.18-.31.4-.44.53-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.22.57.35.07.13.07.73-.17 1.41z"/></svg>
+          Message us on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Auralis Design &amp; Build</div>
+        <div style="font-size:var(--text-sm); color:var(--muted); margin-top:var(--space-2);">HDB-licensed direct renovation contractor · Singapore</div>
+      </div>
+      <div class="foot-lines">
+        WhatsApp <a href="https://wa.me/6580589009" target="_blank" rel="noopener">+65 8058 9009</a><br />
+        Free quote · free 3D render<br />
+        BTO · resale · full-hacking makeovers
+      </div>
+    </div>
+    <div class="foot-own">Your home, your designs, your files. All yours.</div>
+  </div>
+</footer>
+
+<script>
+  // header border on scroll
+  var hdr = document.getElementById('hdr');
+  var onScroll = function () { hdr.classList.toggle('scrolled', window.scrollY > 12); };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // IntersectionObserver reveal
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+</script>
+</body>
+</html>
